@@ -39,7 +39,7 @@ spec:
           image: arohvya/catalogue:1.0.0
           envFrom: 
           - configMapRef:
-            name: catalogue
+              name: catalogue
 ---
 apiVersion: v1
 kind: Service
