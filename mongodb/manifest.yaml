@@ -22,8 +22,8 @@ spec:
         component: mongodb
     spec:
       containers:
-        - name: mongodb
-          image: arohvya/mongodb:1.0.0
+      - name: mongodb
+        image: arohvya/mongodb:1.0.0
 ---
 apiVersion: v1
 kind: Service
