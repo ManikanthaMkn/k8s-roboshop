@@ -35,11 +35,31 @@ spec:
         component: catalogue
     spec:
       containers:
-        - name: catalogue
-          image: arohvya/catalogue:1.0.0
-          envFrom: 
-          - configMapRef:
-              name: catalogue
+      - name: catalogue
+        image: arohvya/catalogue:1.0.0
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "100m"
+            memory: "128Mi"
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          failureThreshold: 2
+          periodSeconds: 10
+          initialDelaySeconds: 15
+        livenessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+      failureThreshold: 2
+      periodSeconds: 10
+        envFrom: 
+        - configMapRef:
+            name: catalogue
 ---
 apiVersion: v1
 kind: Service
