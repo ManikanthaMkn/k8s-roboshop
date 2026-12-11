@@ -7,7 +7,9 @@ metadata:
     project: roboshop
     tier: db
     component: rabbitmq
-
+data:
+  RABBITMQ_DEFAULT_USER: roboshop
+  RABBITMQ_DEFAULT_PASS: roboshop123
 ---
 apiVersion: apps/v1
 kind: Deployment
